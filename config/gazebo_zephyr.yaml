@@ -1,0 +1,30 @@
+# Guidance settings for the Gazebo Zephyr flying wing (ardupilot_gazebo, zephyr_runway.sdf).
+# Zephyr has no airspeed sensor in this setup (ARSPD_TYPE 0): ArduPlane holds speed with throttle
+# from its synthetic airspeed, and the default AIRSPEED_CRUISE is 12 m/s with ROLL_LIMIT_DEG 45.
+
+aircraft:
+  cruise_airspeed: 12.0      # m/s, firmware default AIRSPEED_CRUISE
+  autopilot_roll_limit: 45.0 # deg, firmware default ROLL_LIMIT_DEG
+
+guidance:
+  max_bank: 35.0             # deg
+  # Groundspeed up to ~20 m/s at 35 deg needs 20^2 / (9.81 tan 35) = 58 m; 80 m leaves margin.
+  turn_radius: 80.0          # m
+  chi_inf: 60.0              # deg
+  k_path: 0.02               # 1/m
+  k_orbit: 2.5
+  k_course: 1.4
+  rate_hz: 20
+
+mission:
+  altitude: 60.0
+  laps: 1
+  waypoints:                 # same circuit shape as sitl_plane.yaml, scaled by 0.6
+    - [300, 0]
+    - [780, 240]
+    - [420, 600]
+    - [720, 960]
+    - [60, 840]
+
+site:
+  home: [-1.1800, 36.9270, 1555, 0]

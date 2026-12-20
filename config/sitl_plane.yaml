@@ -1,0 +1,36 @@
+# Guidance settings for ArduPilot's built-in SITL plane (--model plane, models/plane.parm).
+# Every value is tied to that aircraft, not to the 28 kg airframe in the waypoint-navigation repo.
+
+aircraft:
+  cruise_airspeed: 22.0      # m/s, AIRSPEED_CRUISE in plane.parm
+  min_airspeed: 10.0         # m/s, AIRSPEED_MIN
+  max_airspeed: 30.0         # m/s, AIRSPEED_MAX
+  autopilot_roll_limit: 65.0 # deg, ROLL_LIMIT_DEG (ArduPlane clamps anything above this)
+
+guidance:
+  max_bank: 40.0             # deg, our own limit; leaves 25 deg of the autopilot's range for gusts
+  # Turn radius is sized for the worst groundspeed the turns will see, not for calm air:
+  #   R = (V_cruise + design_wind)^2 / (g tan(plan_bank)) = 30^2 / (9.81 tan 30) = 159 m
+  # Planning at 30 deg leaves 10 deg of bank below max_bank for the course loop to correct errors.
+  # (Version 1 used a fixed 120 m: it needed 37 deg in a tailwind and the turns saturated and ran wide.)
+  design_wind: 8.0           # m/s
+  plan_bank: 30.0            # deg
+  chi_inf: 60.0              # deg, approach angle far from a straight line (vector field)
+  k_path: 0.015              # 1/m, how quickly the line field turns toward the line
+  k_orbit: 2.5               # orbit field gain (dimensionless)
+  k_course: 1.6              # rad bank per rad course error (course-hold loop)
+  rate_hz: 20                # guidance update rate in sim time
+
+mission:
+  altitude: 100.0            # m above home
+  laps: 2
+  # North, East in metres from home. Closed circuit with shallow, medium and sharp turns.
+  waypoints:
+    - [500, 0]
+    - [1300, 400]
+    - [700, 1000]
+    - [1200, 1600]
+    - [100, 1400]
+
+site:
+  home: [-1.1800, 36.9270, 1555, 0]   # lat, lon, alt AMSL (m), heading (deg). Kenyatta University field.

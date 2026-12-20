@@ -1,0 +1,50 @@
+{
+  "calm-guided": {
+    "rms_m": 2.19,
+    "legs_rms_m": 0.78,
+    "p95_m": 4.04,
+    "max_m": 4.32,
+    "max_bank_deg": 29.4,
+    "duration_s": 336.9
+  },
+  "wind-guided": {
+    "rms_m": 4.84,
+    "legs_rms_m": 2.33,
+    "p95_m": 13.0,
+    "max_m": 18.94,
+    "max_bank_deg": 41.52,
+    "duration_s": 377.0
+  },
+  "gusty-guided": {
+    "rms_m": 5.04,
+    "legs_rms_m": 2.51,
+    "p95_m": 12.46,
+    "max_m": 24.53,
+    "max_bank_deg": 41.78,
+    "duration_s": 379.4
+  },
+  "calm-auto": {
+    "rms_m": 76.87,
+    "legs_rms_m": 5.73,
+    "p95_m": 218.87,
+    "max_m": 300.94,
+    "max_bank_deg": 59.68,
+    "duration_s": 397.36
+  },
+  "wind-auto": {
+    "rms_m": 78.99,
+    "legs_rms_m": 7.76,
+    "p95_m": 225.61,
+    "max_m": 314.2,
+    "max_bank_deg": 66.86,
+    "duration_s": 446.86
+  },
+  "gusty-auto": {
+    "rms_m": 78.88,
+    "legs_rms_m": 3.83,
+    "p95_m": 224.59,
+    "max_m": 322.95,
+    "max_bank_deg": 67.17,
+    "duration_s": 450.2
+  }
+}

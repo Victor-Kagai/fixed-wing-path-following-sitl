@@ -1,0 +1,4 @@
+# SITL-only settings
+THR_FAILSAFE 0        # no radio in SITL
+BRD_SAFETY_DEFLT 0    # no safety switch in SITL
+GUIDED_TIMEOUT 1.0    # s: if guidance messages stop, ArduPlane falls back to its own navigation after 1 s

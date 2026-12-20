@@ -1,0 +1,26 @@
+{
+  "v1-calm-guided": {
+    "rms_m": 1.8,
+    "legs_rms_m": 0.84,
+    "p95_m": 3.76,
+    "max_m": 4.15,
+    "max_bank_deg": 38.72,
+    "duration_s": 350.4
+  },
+  "v1-gusty-guided": {
+    "rms_m": 14.43,
+    "legs_rms_m": 10.91,
+    "p95_m": 41.94,
+    "max_m": 49.98,
+    "max_bank_deg": 42.35,
+    "duration_s": 405.74
+  },
+  "v1-wind-guided": {
+    "rms_m": 16.96,
+    "legs_rms_m": 12.75,
+    "p95_m": 47.51,
+    "max_m": 59.07,
+    "max_bank_deg": 41.76,
+    "duration_s": 404.1
+  }
+}

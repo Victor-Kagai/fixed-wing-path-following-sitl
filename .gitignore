@@ -1,0 +1,7 @@
+runs/
+__pycache__/
+*.pyc
+logs/
+*.bin
+*.tlog
+eeprom.bin
