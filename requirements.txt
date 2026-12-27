@@ -1,0 +1,6 @@
+# Guidance, tests and analysis
+numpy>=1.26
+pyyaml>=6.0
+matplotlib>=3.8
+# SITL flights
+pymavlink>=2.4.40

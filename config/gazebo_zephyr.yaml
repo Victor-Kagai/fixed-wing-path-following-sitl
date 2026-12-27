@@ -8,8 +8,8 @@ aircraft:
 
 guidance:
   max_bank: 35.0             # deg
-  # Groundspeed up to ~20 m/s at 35 deg needs 20^2 / (9.81 tan 35) = 58 m; 80 m leaves margin.
-  turn_radius: 80.0          # m
+  # Measured groundspeed in Gazebo is 10-13 m/s, so 50 m needs about 17 deg of bank, well inside max_bank.
+  turn_radius: 50.0          # m
   chi_inf: 60.0              # deg
   k_path: 0.02               # 1/m
   k_orbit: 2.5
@@ -18,13 +18,14 @@ guidance:
 
 mission:
   altitude: 60.0
+  takeoff_altitude: 20.0     # m: the Zephyr climbs slowly, so it climbs the rest in circles over the path start
   laps: 1
-  waypoints:                 # same circuit shape as sitl_plane.yaml, scaled by 0.6
-    - [300, 0]
-    - [780, 240]
-    - [420, 600]
-    - [720, 960]
-    - [60, 840]
+  waypoints:                 # same circuit shape as sitl_plane.yaml, scaled by 0.36
+    - [180, 0]
+    - [468, 144]
+    - [252, 360]
+    - [432, 576]
+    - [36, 504]
 
 site:
   home: [-1.1800, 36.9270, 1555, 0]

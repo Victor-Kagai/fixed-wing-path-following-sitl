@@ -104,6 +104,10 @@ def main():
     cfg = yaml.safe_load(open(a.config))
     home = cfg['site']['home']
     alt, laps, wps = cfg['mission']['altitude'], cfg['mission']['laps'], cfg['mission']['waypoints']
+    # Slow climbers take off to a low altitude, then climb in circles over the start of the path,
+    # so guidance takes over close to the path instead of far down the runway heading.
+    to_alt = cfg['mission'].get('takeoff_altitude', alt)
+    takeover = alt - 5
     segs = fillet_path(wps, turn_radius(cfg))
     follower = Follower(segs, Gains.from_config(cfg['guidance']), loop=True)
     rate = cfg['guidance']['rate_hz']
@@ -122,12 +126,12 @@ def main():
     wait_ready(m)
 
     W, TO, LU = C.MAV_CMD_NAV_WAYPOINT, C.MAV_CMD_NAV_TAKEOFF, C.MAV_CMD_NAV_LOITER_UNLIM
-    items = [(W, 0, 0, 0, 0), (TO, 0, 0, alt, 15)]
+    items = [(W, 0, 0, 0, 0), (TO, 0, 0, to_alt, 15)]
     if a.mode == 'auto':
         items += [(W, n, e, alt, 0) for _ in range(laps) for n, e in wps]
         items += [(W, *wps[0], alt, 0), (LU, *wps[0], alt, 0)]
     else:
-        items += [(W, *wps[0], alt, 0), (LU, *wps[0], alt, 0)]
+        items += [(LU, *wps[0], alt, 0)]
     upload(m, home, items)
     last_seq = len(items) - 1
 
@@ -167,7 +171,7 @@ def main():
             t = msg.time_boot_ms / 1000
             p, v = (msg.x, msg.y), (msg.vx, msg.vy)
             out = follower.update(p, v)          # in auto mode it only tracks progress along the path
-            if a.mode == 'guided' and not guiding and -msg.z > alt - 10:
+            if a.mode == 'guided' and not guiding and -msg.z > takeover:
                 m.set_mode('GUIDED')
                 m.mav.command_int_send(m.target_system, m.target_component, C.MAV_FRAME_GLOBAL_RELATIVE_ALT,
                                        C.MAV_CMD_GUIDED_CHANGE_ALTITUDE, 0, 0, 0, 0, 0, 0, 0, 0, alt)
