@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- Copy of worlds/zephyr_runway.sdf from ArduPilot/ardupilot_gazebo (LGPL-3.0), with the physics step
+     changed from 1 ms to 4 ms so the ArduPilot lock-step runs in real time on a laptop. -->
 <sdf version="1.9">
   <world name="zephyr_runway">
     <physics name="4ms" type="ignore">
